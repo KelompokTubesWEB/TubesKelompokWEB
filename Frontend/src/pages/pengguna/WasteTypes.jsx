@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import WasteCard from "../components/WasteCard";
-import { ErrorMessage, LoadingMessage } from "../components/StatusMessage";
-import { getWasteTypes } from "../services/api";
+﻿import { useEffect, useState } from "react";
+import WasteCard from "../../components/WasteCard";
+import { ErrorMessage, LoadingMessage } from "../../components/StatusMessage";
+import { getWasteTypes } from "../../services/api";
 
 export default function WasteTypes() {
   const [wastes, setWastes] = useState([]);

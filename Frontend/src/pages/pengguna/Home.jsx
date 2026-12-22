@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getBanks, getWasteTypes } from "../services/api";
-import { ErrorMessage, LoadingMessage } from "../components/StatusMessage";
-import WasteCard from "../components/WasteCard";
+import { getBanks, getWasteTypes } from "../../services/api";
+import { ErrorMessage, LoadingMessage } from "../../components/StatusMessage";
+import WasteCard from "../../components/WasteCard";
 
 export default function Home() {
   const [wastes, setWastes] = useState([]);
