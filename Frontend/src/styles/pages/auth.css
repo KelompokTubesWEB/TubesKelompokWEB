@@ -1,0 +1,638 @@
+/* ==========================================================
+   pages/auth.css
+   Halaman Login & Register EcoWaste — split-screen dark emerald & clean form
+   ========================================================== */
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(400px, 45.5%) minmax(0, 54.5%);
+  background: #fbfcfa;
+}
+
+/* ==========================================================
+   PANEL KIRI — Dark Emerald Glassmorphism Showcase
+   ========================================================== */
+.auth-showcase {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 40px clamp(28px, 4vw, 52px) 34px;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 72% 28%, rgba(28, 154, 102, 0.34) 0%, rgba(16, 74, 55, 0) 56%),
+    radial-gradient(circle at 18% 72%, rgba(23, 107, 77, 0.28) 0%, rgba(6, 33, 24, 0) 55%),
+    linear-gradient(155deg, #06251b 0%, #0a3627 52%, #051c14 100%);
+}
+
+/* Grid tipis di latar belakang panel kiri */
+.auth-showcase::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 46px 46px;
+  pointer-events: none;
+}
+
+.auth-showcase-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.auth-showcase-top,
+.auth-glass-stage,
+.auth-showcase-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+/* Logo konsisten EcoWaste */
+.auth-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  width: fit-content;
+}
+
+.auth-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.auth-brand-logo-img {
+  height: 24px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.auth-brand-name {
+  font-family: "Manrope", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.9px;
+  color: #ffffff;
+}
+
+.auth-brand-name span {
+  color: #6ce0a8;
+}
+
+/* 4 Glassmorphism Cards (Staggered Grid seperti referensi) */
+.auth-glass-stage {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+  max-width: 470px;
+  margin-block: auto;
+  padding-block: 16px;
+}
+
+.auth-glass-card {
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(154, 224, 188, 0.18);
+  border-radius: 14px;
+  padding: 15px 17px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+}
+
+.auth-glass-card--price {
+  grid-column: 1 / span 7;
+}
+
+.auth-glass-card--total {
+  grid-column: 7 / span 6;
+  margin-top: -12px;
+}
+
+.auth-glass-card--pickup {
+  grid-column: 2 / span 7;
+  margin-top: -4px;
+}
+
+.auth-glass-card--reward {
+  grid-column: 8 / span 5;
+  margin-top: -14px;
+}
+
+.auth-glass-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.auth-glass-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(214, 236, 224, 0.72);
+}
+
+.auth-glass-price-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.auth-glass-value {
+  display: block;
+  font-family: "Manrope", sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.auth-glass-value span {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(214, 236, 224, 0.72);
+}
+
+.auth-glass-value--sm {
+  font-size: 16.5px;
+  margin-top: 2px;
+}
+
+.auth-glass-delta {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6ce0a8;
+}
+
+.auth-sparkline {
+  flex-shrink: 0;
+  display: block;
+}
+
+.auth-live-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.16);
+  border: 1px solid rgba(108, 224, 168, 0.34);
+  color: #7ee8b4;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.auth-glass-mini-icon {
+  color: rgba(214, 236, 224, 0.78);
+  display: grid;
+  place-items: center;
+}
+
+/* Bagian Bawah Panel Kiri */
+.auth-showcase-bottom {
+  max-width: 440px;
+}
+
+.auth-showcase-title {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(27px, 2.8vw, 36px);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -1px;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.auth-showcase-desc {
+  margin: 0 0 24px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(212, 232, 221, 0.76);
+}
+
+.auth-showcase-copy {
+  margin: 0;
+  font-size: 11.5px;
+  color: rgba(196, 220, 207, 0.48);
+}
+
+/* ==========================================================
+   PANEL KANAN — Form Clean & Outlined EcoWaste
+   ========================================================== */
+.auth-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px clamp(24px, 5.5vw, 72px);
+  background: #fbfcfa;
+}
+
+.auth-form-inner {
+  width: 100%;
+  max-width: 460px;
+}
+
+.auth-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.auth-heading {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(26px, 2.4vw, 31px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  color: #162921;
+  margin: 0 0 8px;
+}
+
+.auth-subtitle {
+  margin: 0 0 26px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.auth-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #20352c;
+}
+
+/* ---------- Kartu Pilihan Peran (Pengguna / Pengepul) ---------- */
+.auth-role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.auth-role-card {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  background: #ffffff;
+  color: #20352c;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.auth-role-card:hover:not(.is-active) {
+  border-color: #a4cdb7;
+  background: #f9fcf9;
+}
+
+.auth-role-card.is-active {
+  background: var(--green-soft);
+  border-color: var(--green);
+  box-shadow: 0 4px 14px rgba(23, 107, 77, 0.1);
+}
+
+.auth-role-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.auth-role-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #eef3ef;
+  color: #5b6d63;
+  transition: background 0.2s, color 0.2s;
+}
+
+.auth-role-avatar svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.auth-role-card.is-active .auth-role-avatar {
+  background: var(--green);
+  color: #ffffff;
+}
+
+.auth-role-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd6ce;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.auth-role-card.is-active .auth-role-radio {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.auth-role-card.is-active .auth-role-radio::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.auth-role-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.auth-role-card-title {
+  font-family: "Manrope", sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #162921;
+}
+
+.auth-role-card.is-active .auth-role-card-title {
+  color: var(--green-dark);
+}
+
+.auth-role-card-desc {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* ---------- Outlined Inputs ---------- */
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-input {
+  width: 100%;
+  min-height: 45px;
+  padding: 10px 14px;
+  border: 1.5px solid #dce5de;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #162921;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-input--password {
+  padding-right: 44px;
+}
+
+.auth-input::placeholder {
+  color: #9ba89f;
+}
+
+.auth-input:hover {
+  border-color: #b7cbbd;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(23, 107, 77, 0.13);
+}
+
+.auth-eye-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #77877e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.auth-eye-btn:hover {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.auth-eye-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.auth-helper {
+  margin: -1px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Checkboxes & Links ---------- */
+.auth-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.auth-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #3a4c42;
+  cursor: pointer;
+  user-select: none;
+}
+
+.auth-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--green);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.auth-inline-accent {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.auth-text-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.auth-text-btn:hover {
+  color: var(--green-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Alerts ---------- */
+.auth-alert {
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.auth-alert--error {
+  background: #fef3f2;
+  border: 1.5px solid #f7c7c2;
+  color: #b42318;
+}
+
+.auth-alert--info {
+  background: var(--green-soft);
+  border: 1.5px solid #bfe0cc;
+  color: var(--green-dark);
+}
+
+/* ---------- Primary Submit Button ---------- */
+.auth-submit-btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 10px;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-top: 2px;
+  box-shadow: 0 8px 20px rgba(23, 107, 77, 0.2);
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(23, 107, 77, 0.26);
+}
+
+/* ---------- Footer Switch Prompt ---------- */
+.auth-switch-footer {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.auth-switch-footer a {
+  color: var(--green);
+  font-weight: 700;
+  margin-left: 5px;
+}
+
+.auth-switch-footer a:hover {
+  color: var(--green-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 960px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .auth-showcase {
+    padding: 28px 24px;
+    gap: 20px;
+  }
+
+  .auth-glass-stage {
+    max-width: none;
+    padding-block: 6px;
+  }
+
+  .auth-form-panel {
+    padding: 36px 20px 52px;
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-glass-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-glass-card--price,
+  .auth-glass-card--total,
+  .auth-glass-card--pickup,
+  .auth-glass-card--reward {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .auth-role-grid {
+    grid-template-columns: 1fr;
+  }
+}
