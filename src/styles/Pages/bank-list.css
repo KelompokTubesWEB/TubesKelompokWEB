@@ -55,6 +55,81 @@
   justify-content: space-between;
 }
 
+/* ---------- Kelola Bank Sampah Pengepul ---------- */
+.bank-onboarding-banner {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #edf8f1 0%, #f7fbf8 100%);
+  border: 1.5px solid #bfe0cc;
+  margin-bottom: 22px;
+}
+.bank-onboarding-banner strong {
+  display: block;
+  font-family: Manrope, sans-serif;
+  font-size: 16px;
+  color: var(--green-dark);
+  margin-bottom: 4px;
+}
+.bank-onboarding-banner p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #395244;
+}
+.bank-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.bank-create-form {
+  margin-bottom: 30px;
+}
+.bank-type-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+.bank-type-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1.5px solid #d5e2d8;
+  background: #f8fbf8;
+  color: #3c4f44;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.bank-type-toggle.is-active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+.my-banks-section .section-heading {
+  margin-bottom: 18px;
+}
+.bank-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+}
+.bank-delete-btn {
+  background: #fff5f5;
+  border-color: #f3c4c0;
+  color: #b42318;
+}
+.bank-delete-btn:hover:not(:disabled) {
+  background: #b42318;
+  border-color: #b42318;
+  color: #ffffff;
+}
+
 /* ---------- Responsif ---------- */
 @media (max-width: 650px) {
   .bank-grid {
