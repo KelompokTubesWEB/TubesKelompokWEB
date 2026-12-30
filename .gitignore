@@ -1,22 +1,11 @@
-# Dependencies
 node_modules/
-
-# Build output
 dist/
-
-# Environment variables
+coverage/
 .env
-.env.local
-.env.*.local
-
-# Logs
-*.log
-npm-debug.log*
-
-# Editor
-.vscode/
-.idea/
-
-# OS files
+backend/.env
+backend/node_modules/
+backend/dist/
+backend/coverage/
 .DS_Store
-Thumbs.db
+*.log
+exports/
