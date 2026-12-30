@@ -1,0 +1,377 @@
+.deposit-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+.deposit-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: #f8faf6;
+  border-radius: 10px;
+  padding: 17px;
+}
+.deposit-summary span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.deposit-summary strong {
+  font-family: Manrope, sans-serif;
+  font-size: 20px;
+  color: var(--green);
+}
+.deposit-summary .summary-total {
+  font-size: 25px;
+}
+
+/* ---------- Struk Hasil Setoran Pengepul ---------- */
+.receipt-card {
+  background: linear-gradient(135deg, #f0f9f3 0%, #ffffff 100%);
+  border: 1.5px solid #bfe0cc;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.receipt-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d9ecdf;
+}
+.receipt-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+.receipt-header h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 20px;
+  margin: 0;
+  color: #162921;
+}
+.receipt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.receipt-grid > div {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.receipt-grid span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.receipt-grid strong {
+  font-size: 14.5px;
+  color: #20352c;
+}
+.receipt-total-cell {
+  background: var(--green-soft) !important;
+  border-color: #bfe0cc !important;
+}
+.receipt-total-cell strong {
+  font-family: Manrope, sans-serif;
+  font-size: 18px;
+}
+.receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+/* ---------- Daftar Hasil Setoran di Bawah Form Pengepul ---------- */
+.deposit-results-card {
+  margin-top: 26px;
+  padding: 26px;
+}
+.deposit-results-card .section-heading {
+  margin-bottom: 18px;
+}
+.deposit-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.deposit-kpi-strip > div {
+  background: #f8faf6;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.deposit-kpi-strip span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.deposit-kpi-strip strong {
+  font-family: Manrope, sans-serif;
+  font-size: 18px;
+  color: #20352c;
+}
+.deposit-row-new {
+  background: #eef9f2;
+}
+
+/* ---------- Kalkulator Harga Pengguna ---------- */
+.calculator-page .page-heading {
+  max-width: 760px;
+}
+.calc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+  gap: 22px;
+  align-items: start;
+}
+.calc-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.calc-type-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 15px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+  color: #20352c;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.calc-type-chip:hover:not(.is-active) {
+  border-color: #a4cdb7;
+  background: #f9fcf9;
+}
+.calc-type-chip.is-active {
+  border-color: var(--green);
+  background: var(--green-soft);
+  box-shadow: 0 4px 14px rgba(23, 107, 77, 0.1);
+}
+.calc-type-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #f3f7f2;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.calc-type-chip.is-active .calc-type-icon {
+  background: #ffffff;
+}
+.calc-type-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.calc-type-meta strong {
+  font-family: Manrope, sans-serif;
+  font-size: 14.5px;
+}
+.calc-type-meta span {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 700;
+}
+.calc-weight-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.calc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.calc-preset-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid #d5e2d8;
+  background: #f7faf6;
+  color: #394c40;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.calc-preset-btn:hover,
+.calc-preset-btn.is-active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+.calc-result-box {
+  margin-top: 20px;
+}
+.calc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.calc-tray {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #d1e6d8;
+  background: #f6fbf7;
+}
+.calc-tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.calc-tray-head h3 {
+  font-family: Manrope, sans-serif;
+  font-size: 15px;
+  margin: 0;
+}
+.calc-tray-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.calc-tray-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+.calc-tray-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.calc-remove-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid #e4ece6;
+  background: #f9fbf9;
+  color: #6b7a71;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.calc-remove-btn:hover {
+  background: #fef3f2;
+  border-color: #f7c7c2;
+  color: #b42318;
+}
+.calc-tray-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #d9ebdf;
+  font-size: 13px;
+}
+.calc-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.calc-price-card h3,
+.calc-cta-card h3 {
+  margin: 6px 0 12px;
+}
+.calc-price-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.calc-price-list li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #edf1ed;
+}
+.calc-price-list li div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.calc-price-list li strong {
+  font-size: 13.5px;
+}
+.calc-price-list li span {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.calc-cta-card {
+  background: linear-gradient(145deg, #f0f9f2 0%, #ffffff 100%);
+  border-color: #cce5d5;
+}
+.calc-cta-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.calc-cta-card .button {
+  width: 100%;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 900px) {
+  .calc-layout {
+    grid-template-columns: 1fr;
+  }
+  .receipt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .deposit-summary,
+  .calc-type-grid,
+  .receipt-grid,
+  .deposit-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+  .deposit-results-card {
+    padding: 18px;
+  }
+}
