@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String          @id @default(uuid())
+  name           String
+  email          String          @unique
+  passwordHash   String
+  role           String          @default("member")
+  banks          Bank[]
+  deposits       Deposit[]
+  pickupRequests PickupRequest[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  @@index([role])
+}
+
+model WasteType {
+  id          String  @id @default(uuid())
+  name        String  @unique
+  icon        String?
+  description String
+  pricePerKg  Int
+  tips        String?
+}
+
+model Bank {
+  id            String    @id @default(uuid())
+  name          String
+  address       String
+  hours         String
+  acceptedTypes String[]
+  description   String
+  phone         String?
+  ownerId       String?
+  owner         User?     @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  deposits      Deposit[]
+  createdAt     DateTime  @default(now())
+  @@index([name])
+  @@index([ownerId])
+}
+
+model PickupRequest {
+  id              String   @id @default(uuid())
+  customerName    String
+  phone           String
+  address         String
+  wasteType       String
+  estimatedWeight Float
+  pickupDate      DateTime
+  note            String?
+  bankId          String?
+  bankName        String?
+  wasteTypeName   String?
+  status          String   @default("Menunggu konfirmasi")
+  userId          String?
+  user            User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt       DateTime @default(now())
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+  @@index([bankId, createdAt])
+}
+
+model Deposit {
+  id           String   @id @default(uuid())
+  customerName String
+  wasteType    String
+  weightKg     Float
+  pricePerKg   Int
+  totalValue   Int
+  date         DateTime @default(now())
+  status       String   @default("Selesai")
+  bankId       String?
+  bankName     String?
+  bank         Bank?    @relation(fields: [bankId], references: [id], onDelete: SetNull)
+  userId       String?
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+  @@index([date])
+  @@index([wasteType, date])
+  @@index([userId, date])
+  @@index([bankId, date])
+}
